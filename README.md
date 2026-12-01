@@ -1,4 +1,4 @@
-# XEN Polaris 16G
+# Polaris Launchpad
 
 A portable Windows launcher and a community profile for the Radeon RX 580 2048SP (8 GB) on PCs with 16 GB of RAM. The profile is based on Safe Mode in [RAZDA4A XEN](https://github.com/crossducking/RAZDA4A-XEN/tree/0a26c193cc1640f05fa392ee05fcd8f23bf68e42).
 
@@ -17,6 +17,16 @@ To check an installation without starting the game:
 ~~~
 
 To reuse existing saves, pass **-ProfileDir** with the folder containing **data** and **cache**. The legacy iniciar.ps1 entry point still accepts the original arguments and keeps its previous profile location.
+
+## Test captures
+
+![XEN launch options showing the Low-Commit NVMe profile and Safe Mode in the menu](docs/images/xen-launch-options.jpg)
+
+The XEN runtime offers several memory profiles. In this capture, Low-Commit NVMe is selected and the pointer is over Safe Mode. Polaris Launchpad applies its settings from [profile.env](profile.env).
+
+![RX 580 telemetry reporting 0.3 FPS and 15.7 of 15.9 GiB of RAM in use](docs/images/rx580-telemetry.jpg)
+
+During this 1080p stall, the RX 580 2048SP reported 0.3 FPS with 15.7 of 15.9 GiB of system RAM in use. The portable profile requests 720p. Its measurements are linked below.
 
 ## What worked on the test PC
 
