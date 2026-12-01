@@ -1,23 +1,34 @@
 # XEN Polaris 16G
 
-Perfil comunitário para a RX 580 2048SP de 8 GB e 16 GB de RAM, derivado do Safe Mode do [RAZDA4A XEN](https://github.com/crossducking/RAZDA4A-XEN/tree/0a26c193cc1640f05fa392ee05fcd8f23bf68e42).
+A portable Windows launcher and a community profile for the Radeon RX 580 2048SP (8 GB) on PCs with 16 GB of RAM. The profile is based on Safe Mode in [RAZDA4A XEN](https://github.com/crossducking/RAZDA4A-XEN/tree/0a26c193cc1640f05fa392ee05fcd8f23bf68e42).
 
-Abra o PowerShell na pasta deste projeto. Informe a pasta do seu jogo e a que contém o XEN com suas dependências.
+## Run on Windows
+
+1. Download the [portable project ZIP](https://github.com/wdprozin2/xen-polaris-16g/archive/refs/heads/main.zip) and extract it to a writable folder. If Windows marks the downloaded ZIP as blocked, review it and use Properties → Unblock before extracting.
+2. Double-click **Launch.cmd**. Select RAZDA4A_XEN.exe from your existing XEN installation, then select game_scarlett_master.exe from your own game installation. Keep each executable with its dependencies.
+3. The launcher verifies the Bink library and starts the Series S profile. Saves and cache go into **userdata** beside the launcher. Keep that folder when moving the launcher.
+
+For automatic discovery, place the complete XEN installation under **engine** and the game installation under **game**, beside Launch.cmd. With external installations, the launcher asks you to select them each time. Windows PowerShell 5.1 is sufficient.
+
+To check an installation without starting the game:
 
 ~~~powershell
-.\iniciar.ps1 -Jogo "D:\Jogos\GTA VI" -Motor "D:\Motores\XEN" -Verificar
-.\iniciar.ps1 -Jogo "D:\Jogos\GTA VI" -Motor "D:\Motores\XEN"
+.\Launch.ps1 -GameDir "D:\Games\GTA VI" -EngineDir "D:\Engines\XEN" -Check
 ~~~
 
-O primeiro comando verifica a biblioteca Bink e os caminhos. O segundo inicia o perfil Series S. A pasta de dados e cache padrão é %LOCALAPPDATA%\xen-polaris-16g. Para usar um perfil existente, passe -Perfil com a pasta que contém data e cache.
+To reuse existing saves, pass **-ProfileDir** with the folder containing **data** and **cache**. The legacy iniciar.ps1 entry point still accepts the original arguments and keeps its previous profile location.
 
-## Resultados
+## What worked on the test PC
 
-- A biblioteca Bink2Scarlett.dll da instalação original restaurou a imagem no seletor PLAYER e na tela de carregamento. O launcher compara seu SHA-256 com a versão testada.
-- Saída em 720p, escala 0,67, texturas limitadas a 512 px, geração de quadros desligada e limite de cópias de buffers reduzido de 1.280 para 896 MB. [Perfil completo](perfil.env)
-- O DualShock 4 via USB respondeu como controle XInput usando DS4Windows.
-- A execução chegou à sequência do prólogo. Nas oito amostras com mais de 400 desenhos por quadro, o painel indicou entre 5 e 19 FPS. Na última, sobraram 153 MiB de RAM. Houve travamentos e o controle do personagem na missão continua sem confirmação. [Medições](medicoes.csv)
+- **Black screen at startup.** Restoring the original Bink2Scarlett.dll from the local game package brought back the PLAYER selector and loading artwork. The launcher checks the SHA-256 of that tested version.
+- **Memory and graphics.** The profile requests 1280×720 output, 0.67 render scale, a 512 px texture limit and 896 MB for graphics buffer copies. Frame generation is disabled. [Full profile](profile.env)
+- **Controller.** A wired DualShock 4 worked through DS4Windows in XInput mode. Cross registered as A.
+- **Prologue.** On a Xeon E5-2650 v4 and RX 580 2048SP, eight samples above 400 draws per frame ranged from 5 to 19 FPS. Available RAM fell to 153 MiB in the last sample. The PC experienced stalls, and player control during the mission remains unverified. [Recorded measurements](measurements.csv)
 
-## Interface em 720p (experimental)
+## Experimental UI setting
 
-Com o jogo fechado, guarde uma cópia de data/7952987A/storage/settings/settings.xml. Em uiResolution, defina width como 1280 e height como 720. As medições acima são anteriores a esse ajuste.
+With the game closed, back up data/7952987A/storage/settings/settings.xml inside your profile folder. Under uiResolution, set width to 1280 and height to 720. The measurements above predate this change.
+
+## License
+
+The launcher and original project materials are available under the [MIT License](LICENSE). XEN, the game, and their dependencies are supplied separately under their respective terms.

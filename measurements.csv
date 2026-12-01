@@ -1,4 +1,4 @@
-hora,draws,fps,livreMiB,privadoMiB
+time,draws_per_frame,fps,available_memory_MiB,process_private_MiB
 11:47:08,1,60,9192,5603
 11:47:20,1,60,8617,5965
 11:47:32,1,60,9060,6150
